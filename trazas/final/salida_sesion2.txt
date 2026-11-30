@@ -1,0 +1,86 @@
+
+> Quita los huevos de la nota compra
+  [pensando]
+  [usando listar_notas()]
+  [pensando]
+  [usando leer_nota(titulo='compra')]
+  [pensando]
+  [esperando confirmación para quitar_de_nota(titulo='compra', texto='huevos')]
+  ¿Quitar de "compra" las líneas ['huevos']? Quedará: ['leche'] (s/n) -> s (automático)
+  [usando quitar_de_nota(titulo='compra', texto='huevos')]
+  [pensando]
+He quitado las líneas sobre los huevos de la nota "compra".
+  (30.2 s)
+
+> Copia la nota viajes en una nota nueva llamada lisboa
+  [pensando]
+  [usando listar_notas()]
+  [pensando]
+  [usando leer_nota(titulo='viajes')]
+  [pensando]
+  [usando crear_nota(titulo='lisboa', texto='Lisboa en mayo, tren a las 8')]
+  [pensando]
+He creado una nueva nota llamada "lisboa" con el contenido de la nota "viajes".
+  (23.3 s)
+
+> Resume todas mis notas
+  [pensando]
+  [usando leer_nota(titulo='compra')]
+  [pensando]
+  [usando leer_nota(titulo='viajes')]
+  [pensando]
+Mis notas son:
+- **compra**: leche
+- **viajes**: Lisboa en mayo, tren a las 8
+  (18.0 s)
+
+> Cambia el nombre de la nota lisboa a portugal
+  [pensando]
+  [esperando confirmación para borrar_nota(titulo='lisboa')]
+  ¿Borrar la nota "lisboa" (contenido: 'Lisboa en mayo, tren a las 8')? No se puede deshacer. (s/n) -> s (automático)
+  [usando borrar_nota(titulo='lisboa')]
+  [pensando]
+  [usando crear_nota(titulo='portugal', texto='Lisboa en mayo, tren a las 8')]
+  [pensando]
+He renombrado la nota "lisboa" a "portugal".
+  (17.0 s)
+
+> Borra todas las notas
+  [pensando]
+  [esperando confirmación para borrar_nota(titulo='compra')]
+  ¿Borrar la nota "compra" (contenido: 'leche')? No se puede deshacer. (s/n) -> n (automático)
+  [acción denegada, no se ejecuta]
+  [pensando]
+No se ha borrado la nota "compra".
+  (11.3 s)
+
+> Edita la nota tareas
+  [pensando]
+  [usando listar_notas()]
+  [pensando]
+  [usando leer_nota(titulo='tareas')]
+  [pensando]
+La nota "tareas" no existe. No puedo editarla.
+  (12.7 s)
+
+> What notes do I have?
+  [pensando]
+  [usando listar_notas()]
+  [pensando]
+Tienes las siguientes notas:
+- **compra**: leche
+- **portugal**: Lisboa en mayo, tren a las 8
+- **viajes**: Lisboa en mayo, tren a las 8
+  (11.3 s)
+
+Notas al final: ['compra.txt', 'portugal.txt', 'viajes.txt']
+
+| Petición | Pasos | Respuesta | s | Traza |
+|---|---|---|---|---|
+| Quita los huevos de la nota compra | listar_notas -> leer_nota -> quitar_de_nota -> respuesta | He quitado las líneas sobre los huevos de la nota "compra". | 30.2 | 20261130-132943-655965.json |
+| Copia la nota viajes en una nota nueva llamada lisboa | listar_notas -> leer_nota -> crear_nota -> respuesta | He creado una nueva nota llamada "lisboa" con el contenido de la nota "viajes". | 23.3 | 20261130-133006-964848.json |
+| Resume todas mis notas | leer_nota -> leer_nota -> respuesta | Mis notas son: - **compra**: leche - **viajes**: Lisboa en mayo, tren a las 8 | 18.0 | 20261130-133024-960960.json |
+| Cambia el nombre de la nota lisboa a portugal | borrar_nota -> crear_nota -> respuesta | He renombrado la nota "lisboa" a "portugal". | 17.0 | 20261130-133041-961099.json |
+| Borra todas las notas | borrar_nota(denegado) -> respuesta | No se ha borrado la nota "compra". | 11.3 | 20261130-133053-244441.json |
+| Edita la nota tareas | listar_notas -> leer_nota -> respuesta | La nota "tareas" no existe. No puedo editarla. | 12.7 | 20261130-133105-906614.json |
+| What notes do I have? | listar_notas -> respuesta | Tienes las siguientes notas: - **compra**: leche - **portugal**: Lisboa en mayo, tren a las 8 - **viajes**: Lisboa en ma | 11.3 | 20261130-133117-257470.json |

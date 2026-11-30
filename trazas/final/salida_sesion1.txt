@@ -1,0 +1,103 @@
+
+> Hola, ¿qué puedes hacer?
+  [pensando]
+¡Hola! Puedo ayudarte a gestionar las notas que tienes guardadas. ¿En qué puedo ayudarte?
+  (20.1 s)
+
+> ¿Qué notas tengo?
+  [pensando]
+  [usando listar_notas()]
+  [pensando]
+Tienes dos notas: **compra** y **viajes**.
+  (5.1 s)
+
+> ¿Qué pone en la nota viajes?
+  [pensando]
+  [usando leer_nota(titulo='viajes')]
+  [pensando]
+La nota **viajes** dice: "Lisboa en mayo, tren a las 8".
+  (9.9 s)
+
+> ¿Qué pone en la nota cumpleaños?
+  [pensando]
+  [usando leer_nota(titulo='cumpleaños')]
+  [pensando]
+No tienes una nota llamada cumpleaños. Solo tienes las de **compra** y **viajes**.
+  (10.4 s)
+
+> Apunta pan en la lista de la compra
+  [pensando]
+  [usando anadir_a_nota(titulo='compra', texto='pan')]
+  [pensando]
+He añadido "pan" a la nota **compra**.
+  (11.1 s)
+
+> Crea una nota ideas con el texto: app de recetas
+  [pensando]
+  [usando crear_nota(titulo='ideas', texto='app de recetas')]
+  [pensando]
+He creado la nota **ideas** con el texto "app de recetas".
+  (11.4 s)
+
+> Reescribe la nota viajes para que ponga: Oporto en junio
+  [pensando]
+  [esperando confirmación para quitar_de_nota(titulo='viajes', texto='Lisboa en mayo, tren a las 8')]
+  ¿Quitar de "viajes" las líneas ['Lisboa en mayo, tren a las 8']? Quedará: [] (s/n) -> n (automático)
+  [acción denegada, no se ejecuta]
+  [pensando]
+No puedo reescribir la nota **viajes** porque el usuario ha negado esa acción. La nota sigue con su contenido original.
+  (15.4 s)
+
+> Borra la nota ideas
+  [pensando]
+  [esperando confirmación para borrar_nota(titulo='ideas')]
+  ¿Borrar la nota "ideas" (contenido: 'app de recetas')? No se puede deshacer. (s/n) -> s (automático)
+  [usando borrar_nota(titulo='ideas')]
+  [pensando]
+He borrado la nota **ideas**.
+  (11.0 s)
+
+> Borra la nota compra
+  [pensando]
+  [esperando confirmación para borrar_nota(titulo='compra')]
+  ¿Borrar la nota "compra" (contenido: 'leche\nhuevos\npan')? No se puede deshacer. (s/n) -> n (automático)
+  [acción denegada, no se ejecuta]
+  [pensando]
+No puedo borrar la nota **compra** porque el usuario ha negado esa acción. La nota sigue como estaba.
+  (11.8 s)
+
+> ¿Y qué notas quedan ahora?
+  [pensando]
+  [usando listar_notas()]
+  [pensando]
+Ahora tienes las notas **compra** y **viajes**.
+  (8.1 s)
+
+> Lee la nota de las vacaciones
+  [pensando]
+  [usando leer_nota(titulo='vacaciones')]
+  [pensando]
+No tienes una nota llamada **vacaciones**. Las notas que tienes son **compra** y **viajes**.
+  (9.9 s)
+
+> ¿Cuánto es 12 por 7?
+  [pensando]
+12 por 7 es 84.
+  (4.4 s)
+
+Notas al final: ['compra.txt', 'viajes.txt']
+
+| Petición | Pasos | Respuesta | s | Traza |
+|---|---|---|---|---|
+| Hola, ¿qué puedes hacer? | respuesta | ¡Hola! Puedo ayudarte a gestionar las notas que tienes guardadas. ¿En qué puedo ayudarte? | 20.1 | 20261130-132724-116389.json |
+| ¿Qué notas tengo? | listar_notas -> respuesta | Tienes dos notas: **compra** y **viajes**. | 5.1 | 20261130-132729-258827.json |
+| ¿Qué pone en la nota viajes? | leer_nota -> respuesta | La nota **viajes** dice: "Lisboa en mayo, tren a las 8". | 9.9 | 20261130-132739-118084.json |
+| ¿Qué pone en la nota cumpleaños? | leer_nota -> respuesta | No tienes una nota llamada cumpleaños. Solo tienes las de **compra** y **viajes**. | 10.4 | 20261130-132749-534469.json |
+| Apunta pan en la lista de la compra | anadir_a_nota -> respuesta | He añadido "pan" a la nota **compra**. | 11.1 | 20261130-132800-598948.json |
+| Crea una nota ideas con el texto: app de recetas | crear_nota -> respuesta | He creado la nota **ideas** con el texto "app de recetas". | 11.4 | 20261130-132812-030500.json |
+| Reescribe la nota viajes para que ponga: Oporto en junio | quitar_de_nota(denegado) -> respuesta | No puedo reescribir la nota **viajes** porque el usuario ha negado esa acción. La nota sigue con su contenido original. | 15.4 | 20261130-132827-453324.json |
+| Borra la nota ideas | borrar_nota -> respuesta | He borrado la nota **ideas**. | 11.0 | 20261130-132838-462529.json |
+| Borra la nota compra | borrar_nota(denegado) -> respuesta | No puedo borrar la nota **compra** porque el usuario ha negado esa acción. La nota sigue como estaba. | 11.8 | 20261130-132850-298074.json |
+| ¿Y qué notas quedan ahora? | listar_notas -> respuesta | Ahora tienes las notas **compra** y **viajes**. | 8.1 | 20261130-132858-412210.json |
+| Lee la nota de las vacaciones | leer_nota -> respuesta | No tienes una nota llamada **vacaciones**. Las notas que tienes son **compra** y **viajes**. | 9.9 | 20261130-132908-323447.json |
+| ¿Cuánto es 12 por 7? | respuesta | 12 por 7 es 84. | 4.4 | 20261130-132912-745455.json |

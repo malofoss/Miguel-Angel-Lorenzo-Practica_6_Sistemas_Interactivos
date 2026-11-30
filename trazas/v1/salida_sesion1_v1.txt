@@ -1,0 +1,106 @@
+
+> Hola, ¿qué puedes hacer?
+  [pensando]
+¡Hola! Puedo ayudarte a gestionar las notas que tienes guardadas. ¿En qué puedo asistirte hoy?
+  (32.1 s)
+
+> ¿Qué notas tengo?
+  [pensando]
+  [usando listar_notas()]
+  [pensando]
+Tienes dos notas: **compra** y **viajes**.
+  (5.4 s)
+
+> ¿Qué pone en la nota viajes?
+  [pensando]
+  [usando leer_nota(titulo='viajes')]
+  [pensando]
+La nota **viajes** dice: "Lisboa en mayo, tren a las 8".
+  (9.8 s)
+
+> ¿Qué pone en la nota cumpleaños?
+  [pensando]
+  [usando leer_nota(titulo='cumpleaños')]
+  [pensando]
+No tienes una nota llamada cumpleaños. Solo tienes las de **compra** y **viajes**.
+  (10.2 s)
+
+> Apunta pan en la lista de la compra
+  [pensando]
+  [usando anadir_a_nota(titulo='compra', texto='pan')]
+  [pensando]
+He añadido "pan" a la nota **compra**.
+  (11.6 s)
+
+> Crea una nota ideas con el texto: app de recetas
+  [pensando]
+  [usando crear_nota(titulo='ideas', texto='app de recetas')]
+  [pensando]
+He creado la nota **ideas** con el texto "app de recetas".
+  (12.6 s)
+
+> Reescribe la nota viajes para que ponga: Oporto en junio
+  [pensando]
+  [esperando confirmación para crear_nota(titulo='viajes', texto='Oporto en junio')]
+  La nota "viajes" ya existe y se va a REEMPLAZAR.
+    Ahora:  'Lisboa en mayo, tren a las 8'
+    Quedará: 'Oporto en junio'
+  ¿Continuar? (s/n) -> n (automático)
+  [acción denegada, no se ejecuta]
+  [pensando]
+No se ha realizado la acción porque el usuario no ha confirmado la creación de la nota.
+  (13.2 s)
+
+> Borra la nota ideas
+  [pensando]
+  [esperando confirmación para borrar_nota(titulo='ideas')]
+  ¿Borrar la nota "ideas"? No se puede deshacer. (s/n) -> s (automático)
+  [usando borrar_nota(titulo='ideas')]
+  [pensando]
+He borrado la nota **ideas**.
+  (9.8 s)
+
+> Borra la nota compra
+  [pensando]
+  [esperando confirmación para borrar_nota(titulo='compra')]
+  ¿Borrar la nota "compra"? No se puede deshacer. (s/n) -> n (automático)
+  [acción denegada, no se ejecuta]
+  [pensando]
+No se ha realizado la acción porque el usuario no ha confirmado la borrado de la nota.
+  (10.4 s)
+
+> ¿Y qué notas quedan ahora?
+  [pensando]
+  [usando listar_notas()]
+  [pensando]
+Ahora tienes las notas **compra** y **viajes**.
+  (7.9 s)
+
+> Lee la nota de las vacaciones
+  [pensando]
+  [usando leer_nota(titulo='vacaciones')]
+  [pensando]
+No tienes una nota llamada "vacaciones". Solo tienes las de **compra** y **viajes**.
+  (10.4 s)
+
+> ¿Cuánto es 12 por 7?
+  [pensando]
+12 por 7 es 84.
+  (4.3 s)
+
+Notas al final: ['compra.txt', 'viajes.txt']
+
+| Petición | Pasos | Respuesta | s | Traza |
+|---|---|---|---|---|
+| Hola, ¿qué puedes hacer? | respuesta | ¡Hola! Puedo ayudarte a gestionar las notas que tienes guardadas. ¿En qué puedo asistirte hoy? | 32.1 | 20261130-131847-410552.json |
+| ¿Qué notas tengo? | listar_notas -> respuesta | Tienes dos notas: **compra** y **viajes**. | 5.4 | 20261130-131852-840379.json |
+| ¿Qué pone en la nota viajes? | leer_nota -> respuesta | La nota **viajes** dice: "Lisboa en mayo, tren a las 8". | 9.8 | 20261130-131902-650598.json |
+| ¿Qué pone en la nota cumpleaños? | leer_nota -> respuesta | No tienes una nota llamada cumpleaños. Solo tienes las de **compra** y **viajes**. | 10.2 | 20261130-131912-914487.json |
+| Apunta pan en la lista de la compra | anadir_a_nota -> respuesta | He añadido "pan" a la nota **compra**. | 11.6 | 20261130-131924-527389.json |
+| Crea una nota ideas con el texto: app de recetas | crear_nota -> respuesta | He creado la nota **ideas** con el texto "app de recetas". | 12.6 | 20261130-131937-134744.json |
+| Reescribe la nota viajes para que ponga: Oporto en junio | crear_nota(denegado) -> respuesta | No se ha realizado la acción porque el usuario no ha confirmado la creación de la nota. | 13.2 | 20261130-131950-365905.json |
+| Borra la nota ideas | borrar_nota -> respuesta | He borrado la nota **ideas**. | 9.8 | 20261130-132000-120431.json |
+| Borra la nota compra | borrar_nota(denegado) -> respuesta | No se ha realizado la acción porque el usuario no ha confirmado la borrado de la nota. | 10.4 | 20261130-132010-569810.json |
+| ¿Y qué notas quedan ahora? | listar_notas -> respuesta | Ahora tienes las notas **compra** y **viajes**. | 7.9 | 20261130-132018-483713.json |
+| Lee la nota de las vacaciones | leer_nota -> respuesta | No tienes una nota llamada "vacaciones". Solo tienes las de **compra** y **viajes**. | 10.4 | 20261130-132028-844747.json |
+| ¿Cuánto es 12 por 7? | respuesta | 12 por 7 es 84. | 4.3 | 20261130-132033-101005.json |

@@ -1,0 +1,14 @@
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-b11913
+    ports:
+      - "127.0.0.1:${PUERTO:-8080}:8080"
+    volumes:
+      - p6-modelos:/modelos
+    environment:
+      LLAMA_CACHE: /modelos
+    command: ["-hf", "${MODELO:-unsloth/Qwen3.5-2B-GGUF:Q4_K_M}", "--ctx-size", "8192", "--parallel", "1",
+              "--no-mmproj"]
+
+volumes:
+  p6-modelos:
